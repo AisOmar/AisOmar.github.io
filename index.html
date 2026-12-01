@@ -1,1 +1,237 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisulu Omar</title>
+<meta name="description" content="Aisulu Omar is a machine learning engineer working on AI safety. She researches whether an AI model's answers can be trusted.">
+<meta property="og:title" content="Aisulu Omar">
+<meta property="og:description" content="Machine learning engineer working on AI safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Josefin+Sans:wght@600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column on a dark puzzle grid. Three word-tile rules in the
+   hero are the only game element; mid-century colour marks each section. */
+:root {
+  color-scheme: dark;
+  --ground: #16131b;
+  --panel: #201b27;
+  --line: #3a3244;
+  --cream: #f3e9d2;
+  --muted: #b9ad9c;
+  --mustard: #e6ab35;
+  --persimmon: #e8603a;
+  --teal: #37b3a2;
+  --rose: #f0a3b1;
+  --font-tile: "Pixelify Sans", "Courier New", monospace;
+  --font-display: "Josefin Sans", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--ground);
+  background-image: radial-gradient(circle, #2a2432 1.5px, transparent 1.6px);
+  background-size: 40px 40px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+a { color: var(--mustard); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { color: var(--cream); }
+a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 6px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+p { margin: 0 0 12px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px 48px; align-items: center; padding: 64px 0 48px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 7vw, 64px); line-height: 1; margin: 0 0 14px; }
+.role { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.25; color: var(--mustard); margin: 0 0 20px; text-wrap: balance; }
+.bio { max-width: 30em; margin: 0 0 24px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; padding: 12px 18px 9px; border-radius: 999px; border: 2px solid var(--line); color: var(--cream); background: var(--panel); }
+.btn:hover { border-color: var(--mustard); color: var(--mustard); }
+.btn.primary { background: var(--mustard); border-color: var(--mustard); color: var(--ground); }
+.btn.primary:hover { background: var(--cream); border-color: var(--cream); color: var(--ground); }
+
+/* word tiles */
+.rules { display: grid; gap: 8px; }
+.rule { display: flex; gap: 8px; text-decoration: none; }
+.tile {
+  display: grid; place-items: center; width: 84px; height: 84px;
+  border: 4px solid currentColor; border-radius: 12px; background: var(--ground);
+  font-family: var(--font-tile); font-weight: 700; font-size: 18px; line-height: 1; text-transform: uppercase;
+  animation: boil .9s steps(1) infinite;
+}
+.tile.fill { color: var(--ground); border-color: transparent; }
+.tile.long { font-size: 11.5px; }
+.rule:nth-child(2) .tile { animation-delay: -.3s; }
+.rule:nth-child(3) .tile { animation-delay: -.6s; }
+.rule:hover .fill { filter: brightness(1.12); }
+.c-rose { color: var(--rose); } .c-cream { color: var(--cream); }
+.fill.c-teal { background: var(--teal); } .fill.c-mustard { background: var(--mustard); } .fill.c-persimmon { background: var(--persimmon); }
+@keyframes boil {
+  0%  { transform: rotate(-.7deg); }
+  33% { transform: rotate(.5deg) translate(.6px, -.6px); }
+  66% { transform: rotate(-.2deg) translate(-.6px, .5px); }
+}
+
+.strip { display: block; width: 100%; height: 44px; }
+
+/* sections */
+section { padding: 52px 0 8px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
+h2::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--dot, var(--teal)); flex: none; margin-top: -4px; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+.small { font-size: 16px; color: var(--muted); }
+
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
+.card h4 { font-family: var(--font-tile); font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px; }
+.card p { margin: 0; font-size: 16.5px; }
+
+.finding { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-top: 2px solid var(--line); align-items: baseline; }
+.finding .num { font-family: var(--font-tile); font-weight: 700; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.finding p { margin: 0; }
+
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 24px; padding: 14px 0; border-top: 2px solid var(--line); }
+.rows .when { font-family: var(--font-tile); font-size: 16px; color: var(--muted); padding-top: 3px; }
+.rows strong { font-weight: 700; }
+.rows span.what { display: block; color: var(--muted); font-size: 16.5px; }
+
+footer { padding: 48px 0 60px; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+  .tile { width: 74px; height: 74px; font-size: 16px; }
+  .tile.long { font-size: 10px; }
+  .glance { grid-template-columns: minmax(0, 1fr); }
+  .finding, .rows li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Aisulu Omar</h1>
+      <p class="role">Machine learning engineer working on AI safety.</p>
+      <p class="bio">I have built machine learning systems used by real customers since 2019. Now I research a simple question: when an AI model gives an answer, how do we know we can trust it? I grew up in Kazakhstan, studied in China and live in San Francisco.</p>
+      <div class="links">
+        <a class="btn primary" href="#contact">Contact me</a>
+        <a class="btn" href="https://github.com/AisOmar">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aisulu-omar-670055101">LinkedIn</a>
+      </div>
+    </div>
+    <div class="rules" aria-label="Jump to a section">
+      <a class="rule" href="#research" aria-label="Ais is researcher: go to research">
+        <span class="tile c-rose">Ais</span><span class="tile c-cream">is</span><span class="tile fill c-teal long">Researcher</span>
+      </a>
+      <a class="rule" href="#experience" aria-label="Ais is engineer: go to experience">
+        <span class="tile c-rose">Ais</span><span class="tile c-cream">is</span><span class="tile fill c-mustard long">Engineer</span>
+      </a>
+      <a class="rule" href="#writing" aria-label="Ais is writer: go to writing">
+        <span class="tile c-rose">Ais</span><span class="tile c-cream">is</span><span class="tile fill c-persimmon">Writer</span>
+      </a>
+    </div>
+  </div>
+
+  <svg class="strip" viewBox="0 0 860 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="mcm" width="260" height="44" patternUnits="userSpaceOnUse">
+        <circle cx="22" cy="22" r="18" fill="#e6ab35"/>
+        <path d="M56 40a18 18 0 0 1 36 0z" fill="#37b3a2"/>
+        <path d="M122 2l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#f3e9d2"/>
+        <path d="M152 4h36a36 36 0 0 1-36 36z" fill="#e8603a"/>
+        <circle cx="222" cy="22" r="18" fill="none" stroke="#f0a3b1" stroke-width="5"/>
+        <circle cx="222" cy="22" r="6" fill="#f0a3b1"/>
+      </pattern>
+    </defs>
+    <rect width="860" height="44" fill="url(#mcm)"/>
+  </svg>
+
+  <section id="background" style="--dot: var(--rose)">
+    <h2>At a glance</h2>
+    <div class="glance">
+      <div class="card">
+        <h4 style="color:var(--teal)">Now</h4>
+        <p>Senior Machine Learning Engineer at SeatGeek. Independent AI safety research through BlueDot Impact.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--mustard)">Before</h4>
+        <p>Safety guardrails for an AI shopping assistant at Postscript. Open-source science software at Brown University. Toast and Amazon.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--persimmon)">Also</h4>
+        <p>Published essayist on Kazakh identity. I speak Kazakh, Russian, Mandarin Chinese and English.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" style="--dot: var(--teal)">
+    <h2>Research</h2>
+    <h3>Will an AI model follow a wrong answer key?</h3>
+    <p>I gave three AI models multiple-choice questions together with a fake answer key that pointed to the wrong answer. Then I measured how often each model followed the key instead of what it knew. I wrote down every experiment plan before collecting any data.</p>
+
+    <div class="finding" style="margin-top:22px">
+      <div class="num" style="color:var(--persimmon)">12% → 51%</div>
+      <p><strong>The key made one model wrong four times as often.</strong> Its error rate rose from 12% to 51%. Each time it switched, it said in its reasoning that it was following the key.</p>
+    </div>
+    <div class="finding">
+      <div class="num" style="color:var(--mustard)">2 of 3</div>
+      <p><strong>Models differ in how much they defer.</strong> When the key claimed to be 95% reliable instead of 55%, two models followed it about 10 points more often. The third did not change.</p>
+    </div>
+    <div class="finding" style="border-bottom:2px solid var(--line)">
+      <div class="num" style="color:var(--teal)">Before step 1</div>
+      <p><strong>The key works before the model starts reasoning.</strong> Reading one model's internal state showed it leaning toward the keyed answer before it had written a single word of reasoning.</p>
+    </div>
+
+    <p style="margin-top:18px"><a href="https://github.com/AisOmar/ddm-evals/blob/main/docs/FINAL_REPORT.md">Read the full report</a> · <a href="https://github.com/AisOmar/ddm-evals">See the code</a></p>
+    <p class="small">Models tested: DeepSeek-R1, Qwen3-32B and gpt-oss-120b, on WMDP-cyber questions. Built during the BlueDot Impact Technical AI Safety Project, 2026.</p>
+  </section>
+
+  <section id="experience" style="--dot: var(--mustard)">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><div class="when">2026 – now</div><div><strong>Senior Machine Learning Engineer, SeatGeek</strong><span class="what">I lead the system that predicts which teams fans care about, and I run the experiments that test it.</span></div></li>
+      <li><div class="when">2024 – 2025</div><div><strong>Senior Machine Learning Engineer, Postscript</strong><span class="what">I built the safety guardrails for an AI assistant used by 1,000+ online stores. Harmful or inaccurate answers fell by 95%.</span></div></li>
+      <li><div class="when">2022 – 2023</div><div><strong>Senior Data Scientist, Brown University</strong><span class="what">I co-developed <a href="https://github.com/lnccbrown/HSSM">HSSM</a>, open-source software that about 500 researchers use to model decision-making. Co-author of the <a href="https://elifesciences.org/reviewed-preprints/112168">paper</a> and of a <a href="https://mhealth.jmir.org/2024/1/e47177">clinical pain-tracking study</a>.</span></div></li>
+      <li><div class="when">2020 – 2022</div><div><strong>Data Scientist, Toast</strong><span class="what">Forecasting and risk models for a $100M+ restaurant loan program.</span></div></li>
+      <li><div class="when">2019 – 2020</div><div><strong>Machine Learning Engineer, Amazon</strong><span class="what">Tax pipelines processing 100M+ transactions a day.</span></div></li>
+    </ul>
+    <p class="small" style="margin-top:14px">B.A. Economics and International Trade, Xiamen University.</p>
+  </section>
+
+  <section id="writing" style="--dot: var(--persimmon)">
+    <h2>Writing</h2>
+    <p>I write essays about Kazakh identity and who gets to tell a story.</p>
+    <ul class="rows" style="margin-top:16px">
+      <li><div class="when">2026</div><div><strong>The Assimilation Tax: What We Trade for Belonging</strong><span class="what">Essay in the anthology <em lang="kk">Ал енді өзіміз шай ішейік</em>, Almaty.</span></div></li>
+      <li><div class="when">2026</div><div><strong><a href="https://aisuluomar.substack.com/p/red-lipstick-and-uyat">Red Lipstick and Uyat</a></strong><span class="what">Substack.</span></div></li>
+      <li><div class="when">2025 – 2026</div><div><strong><a href="https://lossi36.com/author/aisuluomar/">My grandmother's earrings</a></strong><span class="what">Lossi 36, with a second essay, "Tired of others telling my story".</span></div></li>
+      <li><div class="when">2022</div><div><strong><a href="https://aisuluomar123.medium.com/">The Inequality in the Data Science Industry</a></strong><span class="what">Towards Data Science.</span></div></li>
+    </ul>
+  </section>
+
+  <section id="contact" style="--dot: var(--rose)">
+    <h2>Contact</h2>
+    <ul class="rows">
+      <li><div class="when">Email</div><div><a href="mailto:aisuluomar123@gmail.com">aisuluomar123@gmail.com</a></div></li>
+      <li><div class="when">LinkedIn</div><div><a href="https://www.linkedin.com/in/aisulu-omar-670055101">linkedin.com/in/aisulu-omar-670055101</a></div></li>
+      <li><div class="when">GitHub</div><div><a href="https://github.com/AisOmar">github.com/AisOmar</a></div></li>
+    </ul>
+  </section>
+
+  <footer>Aisulu Omar · San Francisco</footer>
+</div>
+</body>
+</html>
